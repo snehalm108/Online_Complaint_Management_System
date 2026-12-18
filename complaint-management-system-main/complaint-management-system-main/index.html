@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Online Complaint Management</h1>
+
+    <!-- Registration -->
+    <div id="registerBox" class="box">
+        <h2>User Registration</h2>
+
+        <input id="regName" placeholder="Enter Name">
+        <input id="regEmail" type="email" placeholder="Enter Email">
+        <input id="regPass" type="password" placeholder="Enter Password">
+
+        <button onclick="register()">Register</button>
+
+        <p>Already registered?
+            <a href="#" onclick="showLogin()">Login</a>
+        </p>
+    </div>
+
+    <!-- Login -->
+    <div id="loginBox" class="box">
+        <h2>User Login</h2>
+
+        <input id="loginEmail" type="email" placeholder="Enter Email">
+        <input id="loginPass" type="password" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <p>New user?
+            <a href="#" onclick="showRegister()">Register</a>
+        </p>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="userPanel" class="box hidden">
+
+        <h2>User Dashboard</h2>
+
+        <h3>Submit Complaint</h3>
+
+        <select id="category">
+            <option value="">Select Category</option>
+            <option>Electricity</option>
+            <option>Water</option>
+            <option>Internet</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="description"
+                  placeholder="Enter complaint description"></textarea>
+
+        <button onclick="submitComplaint()">Submit Complaint</button>
+
+        <h3>My Complaints</h3>
+
+        <div id="myList"></div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminPanel" class="box hidden">
+
+        <h2>Admin Dashboard</h2>
+
+        <div id="adminList"></div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
